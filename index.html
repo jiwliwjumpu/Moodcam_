@@ -1026,7 +1026,7 @@
                 state.db = null;
                 updateConnectionBadge(false);
                 if (showSuccessToast) {
-                    showToast("เชื่อมต่อ Firebase ไม่สำเร็จ สลับเป็น Demo Mode");
+                    showToast(`เชื่อมต่อ Firebase ไม่สำเร็จ (${error?.code || error?.message || "unknown"})`);
                 }
             }
         }
