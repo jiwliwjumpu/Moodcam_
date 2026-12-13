@@ -1015,21 +1015,23 @@
                     console.error("Firestore settings snapshot error:", error);
                 });
 
-                state.unsubscribers.push(unsubCams, unsubBookings, unsubSettings);
+                        state.unsubscribers.push(unsubCams, unsubBookings, unsubSettings);
+        state.isLiveSync = true;
+        if (typeof updateConnectionBadge === "function") updateConnectionBadge(true);
 
-                if (showSuccessToast) {
-                    showToast("เชื่อมต่อ Firebase Live Sync สำเร็จ!");
-                }
-            } catch (error) {
-                console.error("Firebase connection failed:", error);
-                state.isLiveSync = false;
-                state.db = null;
-                updateConnectionBadge(false);
-                if (showSuccessToast) {
-                    const errDetail = error?.code || error?.message || "unknown error";
-                    showToast(`Err: ${error?.code || ""} | ${error?.message || String(error)}`);
-                }
-            }
+        if (showSuccessToast) {
+          showToast("เชื่อมต่อ Firebase Live Sync สำเร็จ!");
+        }
+      } catch (error) {
+        console.error("Firebase connection failed:", error);
+        state.isLiveSync = false;
+        state.db = null;
+        if (typeof updateConnectionBadge === "function") updateConnectionBadge(false);
+        if (showSuccessToast) {
+          const errDetail = error?.code || error?.message || "unknown error";
+          showToast(`Err: ${error?.code || ""} | ${error?.message || String(error)}`);
+        }
+      }
         }
         function getDefaultArtworkForCamera(id, name) {
             const key = `${id || ""} ${name || ""}`.toLowerCase();
