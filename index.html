@@ -1027,7 +1027,7 @@
                 updateConnectionBadge(false);
                 if (showSuccessToast) {
                     const errDetail = error?.code || error?.message || "unknown error";
-                    showToast(`เชื่อมต่อ Firebase ไม่สำเร็จ (${errDetail})`);
+                    showToast(`Err: ${error?.code || ""} | ${error?.message || String(error)}`);
                 }
             }
         }
