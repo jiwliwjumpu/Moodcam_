@@ -719,7 +719,7 @@
         // เส้นทางข้อมูลหลักใน Firestore ตามโครงสร้างเดิม
         const STORE_BASE_PATH = ["artifacts", "moodcam_snt_store", "public"];
 
-        // คีย์สำหรับแคชในเครื่อง (LocalStorage)
+                // คีย์สำหรับแคชในเครื่อง (LocalStorage) — อัปเดตเป็น v4 เพื่อตัดค่าเก่า
         const LS_KEYS = {
             FB_CONFIG: "moodcam_fb_config_v4",
             CAMERAS: "moodcam_cameras_cache_v4",
@@ -1026,11 +1026,11 @@
                 state.db = null;
                 updateConnectionBadge(false);
                 if (showSuccessToast) {
-                    showToast(`เชื่อมต่อ Firebase ไม่สำเร็จ (${error?.code || error?.message || "unknown"})`);
+                    const errDetail = error?.code || error?.message || "unknown error";
+                    showToast(`เชื่อมต่อ Firebase ไม่สำเร็จ (${errDetail})`);
                 }
             }
         }
-
         function getDefaultArtworkForCamera(id, name) {
             const key = `${id || ""} ${name || ""}`.toLowerCase();
             if (key.includes("10s")) return CAMERA_ARTWORKS.ixy10s;
