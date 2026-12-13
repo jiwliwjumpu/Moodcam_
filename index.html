@@ -988,8 +988,12 @@
                         state.selectedCameraId = state.cameras[0].id;
                     }
                     renderAll();
+                    state.isLiveSync = true;
+                    if (typeof updateConnectionBadge === "function") updateConnectionBadge(true);
                 }, (error) => {
                     console.error("Firestore cameras snapshot error:", error);
+                    state.isLiveSync = false;
+                    if (typeof updateConnectionBadge === "function") updateConnectionBadge(false);
                 });
 
                 // 2) Real-time คิวจอง
