@@ -1453,19 +1453,32 @@
         };
 
         window.verifyAdminPin = function(e) {
-            e.preventDefault();
-            const entered = document.getElementById("adminPinInput").value.trim();
-            const expected = String(state.settings.adminPin || "1234");
-            if (entered === expected) {
-                closeModal("adminPinModal");
-                renderAdminBookings();
-                renderAdminCameras();
-                openModal("adminPanelModal");
-            } else {
-                showToast("รหัส PIN ไม่ถูกต้องครับ");
-            }
-        };
+  if (e && typeof e.preventDefault === "function") e.preventDefault();
+  const pinInput = document.getElementById("adminPinInput");
+  const entered = pinInput ? pinInput.value.trim() : "";
+  const expected = String((state && state.settings && state.settings.adminPin) || "1234").trim();
 
+  if (entered === expected) {
+    if (pinInput) pinInput.value = "";
+    try { closeModal("adminPinModal"); } catch (err) {
+      const pinModal = document.getElementById("adminPinModal");
+      if (pinModal) pinModal.classList.add("hidden");
+    }
+
+    try { if (typeof renderAdminBookings === "function") renderAdminBookings(); } catch (err) { console.error("renderAdminBookings error:", err); }
+    try { if (typeof renderAdminCameras === "function") renderAdminCameras(); } catch (err) { console.error("renderAdminCameras error:", err); }
+    try { if (typeof switchAdminTab === "function") switchAdminTab("bookings"); } catch (err) { console.error("switchAdminTab error:", err); }
+
+    try {
+      openModal("adminPanelModal");
+    } catch (err) {
+      const panelModal = document.getElementById("adminPanelModal");
+      if (panelModal) panelModal.classList.remove("hidden");
+    }
+  } else {
+    if (typeof showToast === "function") showToast("รหัส PIN ไม่ถูกต้องครับ");
+  }
+};
         window.switchAdminTab = function(tabName) {
             const tabs = ["bookings", "cameras", "settings"];
             tabs.forEach(t => {
